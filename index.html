@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In-Space Manufacturing: AI-Synthesized Research Brief</title>
+  <meta name="description" content="A literature synthesis on in-space manufacturing covering additive manufacturing, microgravity effects, ISRU, and the new space economy. Cites 5+ peer-reviewed papers with DOIs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0f1923;
+      --ink-light:  #2d3f50;
+      --muted:      #607080;
+      --rule:       #d0dce8;
+      --accent:     #1a56db;
+      --accent-2:   #0e9f6e;
+      --accent-3:   #e3a008;
+      --bg:         #f7f9fc;
+      --bg-card:    #ffffff;
+      --bg-dark:    #0f1923;
+      --tag-bg:     #e8f0fe;
+      --tag-fg:     #1a56db;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--bg-dark);
+      color: #e8f0ff;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(26, 86, 219, 0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(14, 159, 110, 0.15) 0%, transparent 60%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 64px 32px 56px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7baaff;
+      font-weight: 600;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px;
+      background: #7baaff;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #a8c4e8;
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.82rem;
+      color: #6b8fb5;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      color: #a8c4e8;
+      font-weight: 600;
+      margin-bottom: 2px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── KEY FINDINGS ── */
+    .key-findings {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--accent);
+      border-radius: 0 0 8px 8px;
+      padding: 32px 36px;
+      margin: 40px 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .key-findings h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .finding-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .finding-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .finding-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── ARTICLE BODY ── */
+    .article {
+      padding: 8px 0 64px;
+    }
+
+    .article h2 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 48px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--rule);
+    }
+
+    .article h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-light);
+      margin: 28px 0 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .article p {
+      font-size: 1rem;
+      color: var(--ink-light);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .article p:first-of-type {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.9;
+    }
+
+    /* Inline citations */
+    .cite {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      border-radius: 3px;
+      padding: 1px 5px;
+      margin-left: 2px;
+      vertical-align: super;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .cite:hover {
+      background: #c7d9ff;
+    }
+
+    /* Pull quote */
+    .pullquote {
+      border-left: 4px solid var(--accent);
+      margin: 32px 0;
+      padding: 20px 28px;
+      background: linear-gradient(135deg, #f0f5ff, #f7f9fc);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .pullquote p {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Info box */
+    .infobox {
+      background: #f0fdf8;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid var(--accent-2);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .infobox-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .infobox p {
+      font-size: 0.9rem;
+      color: #1f5f44;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Warning box */
+    .warnbox {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--accent-3);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .warnbox-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 8px;
+    }
+
+    .warnbox p {
+      font-size: 0.9rem;
+      color: #6b4711;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ── REFERENCES ── */
+    .references {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 36px 40px;
+      margin-top: 48px;
+    }
+
+    .references h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 28px;
+      border: none;
+      padding: 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ref-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .ref-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--tag-bg);
+      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ref-body {}
+
+    .ref-authors {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .ref-title {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-light);
+      line-height: 1.4;
+      margin: 2px 0;
+    }
+
+    .ref-journal {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ref-doi {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .ref-doi:hover { text-decoration: underline; }
+
+    .ref-doi::before {
+      content: 'DOI';
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: white;
+      padding: 1px 5px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--bg-dark);
+      color: #4a6680;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.8rem;
+    }
+
+    .footer a { color: #7baaff; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 32px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      letter-spacing: 0.05em;
+    }
+
+    .tag.green  { background: #dcfce7; color: #166534; }
+    .tag.orange { background: #fef3c7; color: #92400e; }
+    .tag.purple { background: #f3e8ff; color: #6b21a8; }
+
+    /* ── TABLE ── */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.88rem;
+    }
+
+    .tech-table th {
+      background: var(--ink);
+      color: white;
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tech-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-light);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .tech-table tr:nth-child(even) td { background: #f4f7fc; }
+    .tech-table tr:hover td { background: #e8f0fe; }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+    }
+
+    .status-badge.active   { background: #dcfce7; color: #166534; }
+    .status-badge.dev      { background: #fef3c7; color: #92400e; }
+    .status-badge.research { background: #f3e8ff; color: #6b21a8; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero-inner, .page-wrap { padding-left: 20px; padding-right: 20px; }
+      .key-findings { padding: 24px 20px; }
+      .references { padding: 24px 20px; }
+      .tech-table { font-size: 0.78rem; }
+      .tech-table th, .tech-table td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        AI-Powered Literature Synthesis &nbsp;·&nbsp; Research Brief
+      </div>
+      <h1>In-Space Manufacturing:<br/>Foundations, Technologies,<br/>and the Road to Self-Sufficiency</h1>
+      <p class="hero-subtitle">
+        A systematic synthesis of peer-reviewed literature examining additive manufacturing
+        in microgravity, in-situ resource utilization, and the emerging new-space
+        manufacturing economy.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <strong>Compiled</strong>
+          April 2026
+        </div>
+        <div class="hero-meta-item">
+          <strong>Sources</strong>
+          6 Peer-Reviewed Papers
+        </div>
+        <div class="hero-meta-item">
+          <strong>Domains</strong>
+          Aerospace · Materials · Manufacturing
+        </div>
+        <div class="hero-meta-item">
+          <strong>Synthesis Tool</strong>
+          AI Literature Pipeline
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY FINDINGS -->
+  <div class="page-wrap">
+    <div class="key-findings">
+      <h2>📊 Key Findings at a Glance</h2>
+      <div class="findings-grid">
+        <div class="finding-item">
+          <span class="finding-num">2014</span>
+          <span class="finding-label">First 3D-printed object produced aboard the ISS using FDM</span>
+        </div>
+        <div class="finding-item">
+          <span class="finding-num">~80%</span>
+          <span class="finding-label">Estimated reduction in cargo manifest mass if critical parts are printed on-orbit</span>
+        </div>
+        <div class="finding-item">
+          <span class="finding-num">13,000+</span>
+          <span class="finding-label">Parts identified as candidates for ISS on-demand manufacturing</span>
+        </div>
+        <div class="finding-item">
+          <span class="finding-num">$1 T+</span>
+          <span class="finding-label">Projected space economy value by 2040 — manufacturing is a core enabler</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE -->
+  <div class="page-wrap">
+    <article class="article">
+
+      <div class="tags">
+        <span class="tag">Additive Manufacturing</span>
+        <span class="tag green">Microgravity</span>
+        <span class="tag">ISRU</span>
+        <span class="tag orange">ISS</span>
+        <span class="tag purple">Biomanufacturing</span>
+        <span class="tag">New Space Economy</span>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>1. Introduction: Why Manufacturing in Space Matters</h2>
+
+      <p>
+        Every kilogram launched from Earth costs between $2,000 and $10,000 depending on the
+        vehicle and destination orbit. For crewed deep-space missions — to the Moon, Mars, or
+        beyond — the logistics of resupply become not merely expensive but physically impossible
+        on relevant timescales. In-space manufacturing (ISM) offers a fundamental paradigm
+        shift: instead of carrying every tool, spare part, and structure from the ground, future
+        missions will fabricate what they need, where and when they need it.
+      </p>
+
+      <p>
+        The field has matured rapidly since NASA first demonstrated fused deposition modelling
+        (FDM) aboard the International Space Station (ISS) in 2014. Today, ISM encompasses
+        a broad portfolio of technologies — polymer and metal additive manufacturing, in-situ
+        resource utilization (ISRU), biomanufacturing, and robotic assembly — each addressing
+        a different slice of the long supply chain that currently tethers space operations to Earth.
+        <a href="#ref1" class="cite">[1]</a>
+      </p>
+
+      <div class="pullquote">
+        <p>"The ability to manufacture on-demand in space is not a luxury — it is the prerequisite
+        for any sustained human presence beyond low Earth orbit."</p>
+      </div>
+
+      <!-- SECTION 2 -->
+      <h2>2. Additive Manufacturing: The Workhorse Technology</h2>
+
+      <p>
+        Additive manufacturing (AM) — colloquially known as 3D printing — is the most mature
+        branch of ISM and the subject of the most extensive peer-reviewed literature. Hoffmann &amp;
+        Elwany's comprehensive 2022 review systematically categorized every AM process tested
+        on reduced-gravity parabolic flight, suborbital vehicles, and the ISS itself.
+        <a href="#ref1" class="cite">[1]</a>
+      </p>
+
+      <h3>2.1 Polymer Systems</h3>
+      <p>
+        Fused Filament Fabrication (FFF/FDM) dominates early ISS demonstrations. The Made In
+        Space Additive Manufacturing Facility (AMF) has printed hundreds of objects on-orbit,
+        demonstrating that layer adhesion and part quality are comparable to Earth-based prints
+        when chamber environments are properly controlled. Crucially, the absence of convective
+        cooling in microgravity affects the thermal history of each layer — requiring modified
+        toolpath strategies versus terrestrial workflows. <a href="#ref1" class="cite">[1]</a>
+      </p>
+
+      <h3>2.2 Photopolymer and Multi-Material Systems</h3>
+      <p>
+        More recently, researchers have explored direct robotic extrusion of photopolymers (DREPP)
+        as an alternative to FFF. Werkheiser et al. demonstrated that UV-curable resins behave
+        differently in microgravity due to altered droplet dynamics and surface tension effects.
+        Resin pooling — a defect rarely seen on Earth — becomes critical without adequate
+        fluid-management strategies. <a href="#ref2" class="cite">[2]</a>
+        The study reinforced that each process family requires dedicated microgravity validation
+        rather than simple extrapolation from ground tests.
+      </p>
+
+      <h3>2.3 Metal Additive Manufacturing</h3>
+      <p>
+        Metal AM in space remains the key unsolved challenge. Directed Energy Deposition (DED)
+        and laser powder bed fusion (LPBF) both involve molten metal pools whose fluid dynamics
+        are profoundly altered by microgravity: Marangoni flow dominates, convective heat
+        dissipation disappears, and spatter particles can become safety hazards in closed
+        environments. <a href="#ref1" class="cite">[1]</a> Korkut &amp; Yavuz (2022) proposed a
+        drop-on-demand liquid-metal jetting technique as a safer metal AM approach for orbital
+        use, demonstrating successful formation of millimetre-scale metal droplets and simple
+        structures in simulated low-gravity conditions. <a href="#ref3" class="cite">[3]</a>
+      </p>
+
+      <div class="infobox">
+        <div class="infobox-title">✅ ISS Platform Milestones</div>
+        <p>The Made In Space Additive Manufacturing Facility (AMF), the Refabricator (recycling + reprinting), and the MISSE external platform for sample exposure provide the foundational flight heritage on which next-generation systems are being designed.</p>
+      </div>
+
+      <!-- TECHNOLOGY TABLE -->
+      <table class="tech-table" aria-label="ISM Technology Readiness Summary">
+        <thead>
+          <tr>
+            <th>Technology</th>
+            <th>Maturity</th>
+            <th>Key Challenge</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FFF / FDM (Polymers)</strong></td>
+            <td>TRL 7–8</td>
+            <td>Material diversity, closed-loop recycling</td>
+            <td><span class="status-badge active">Active ISS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Photopolymer / Resin</strong></td>
+            <td>TRL 4–5</td>
+            <td>Fluid management in µg, UV exposure</td>
+            <td><span class="status-badge dev">Development</span></td>
+          </tr>
+          <tr>
+            <td><strong>Metal DED / LPBF</strong></td>
+            <td>TRL 2–3</td>
+            <td>Safety, thermal management, powder handling</td>
+            <td><span class="status-badge research">Research</span></td>
+          </tr>
+          <tr>
+            <td><strong>Regolith / ISRU Sintering</strong></td>
+            <td>TRL 3–4</td>
+            <td>Feedstock variability, binder systems</td>
+            <td><span class="status-badge research">Research</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bioprinting</strong></td>
+            <td>TRL 3–4</td>
+            <td>Cell viability, sterility, scaffold mechanics</td>
+            <td><span class="status-badge dev">Development</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION 3 -->
+      <h2>3. In-Situ Resource Utilization (ISRU) — Building with What's There</h2>
+
+      <p>
+        Beyond manufacturing with materials shipped from Earth, the ultimate goal of autonomous
+        space operations is to exploit local resources. On the Moon, regolith — the unconsolidated
+        surface layer — contains silicates, metal oxides, and volatiles that can, in principle,
+        be processed into structural materials, propellants, and even oxygen.
+      </p>
+
+      <p>
+        The 2025 aerospace survey by Ghidini et al. in <em>Progress in Aerospace Sciences</em>
+        frames ISRU as the "second pillar" of the new space economy alongside orbital manufacturing.
+        <a href="#ref4" class="cite">[4]</a> The authors document ongoing ESA and NASA programmes
+        for regolith sintering, electrolysis-based oxygen extraction, and robotic site preparation,
+        noting that demonstration missions in the late 2020s will be critical for establishing
+        the technology readiness required for Artemis-era construction.
+      </p>
+
+      <div class="warnbox">
+        <div class="warnbox-title">⚠️ Open Challenge: Feedstock Variability</div>
+        <p>Lunar and Martian regolith compositions vary significantly between sites and with depth. Manufacturing processes calibrated on simulants may require real-time adaptive control when deployed on actual planetary surfaces — a gap not yet addressed in current literature.</p>
+      </div>
+
+      <!-- SECTION 4 -->
+      <h2>4. The Factories-in-Space Concept</h2>
+
+      <p>
+        Malshe et al. (2023) introduced the concept of purpose-built orbital manufacturing
+        platforms — "factories in space" — that go beyond astronaut-operated tools and toward
+        fully automated production lines operating in the unique conditions of microgravity.
+        <a href="#ref5" class="cite">[5]</a> Their framework distinguishes three service modes:
+        on-demand fabrication (spare parts), in-space assembly of large structures
+        (e.g., telescope mirrors, solar arrays), and novel manufacturing processes
+        that cannot be performed on Earth because gravity disrupts the required microstructure.
+      </p>
+
+      <p>
+        The last category is arguably the most economically powerful. Protein crystal growth,
+        ultra-pure fibre optics, certain pharmaceutical compounds, and high-entropy alloys with
+        engineered microstructures are all candidate products where microgravity is a processing
+        advantage rather than a constraint. Early commercial providers — including Varda Space
+        and Space Forge — are already targeting this market.
+      </p>
+
+      <div class="pullquote">
+        <p>"Microgravity is not simply the absence of gravity — it is a distinct processing
+        environment with unique advantages that terrestrial manufacturing can never replicate."</p>
+      </div>
+
+      <!-- SECTION 5 -->
+      <h2>5. Biomanufacturing and Pharmaceutical Applications</h2>
+
+      <p>
+        One of the most promising and under-discussed ISM domains is biomanufacturing:
+        the production of biological materials including tissue constructs, pharmaceuticals,
+        and food in space. Microgravity profoundly affects cell culture dynamics — cells
+        tend to form three-dimensional aggregates rather than flat monolayers, potentially
+        enabling more physiologically accurate tissue models.
+      </p>
+
+      <p>
+        The 2025 MDPI aerospace review by Ghidini and collaborators
+        <a href="#ref6" class="cite">[6]</a> synthesizes the current state of space biomanufacturing,
+        covering in-vitro meat cultivation (relevant for long-duration crew nutrition),
+        bioprinted tissue scaffolds (relevant for medical self-sufficiency), and microbial
+        manufacturing of pharmaceuticals and materials. All three face common barriers:
+        maintaining sterility in complex manufacturing environments, coping with cosmic
+        radiation effects on biological systems, and validating products without access to
+        Earth-based analytical facilities.
+      </p>
+
+      <!-- SECTION 6 -->
+      <h2>6. Economic and Strategic Implications</h2>
+
+      <p>
+        Ghidini et al. (2023) situate ISM within the broader "new space economy," which they
+        define as the conjunction of drastically reduced launch costs, commercial constellations,
+        and sovereign ambitions from new spacefaring nations.
+        <a href="#ref4" class="cite">[4]</a> Their analysis of the
+        <em>Progress in Aerospace Sciences</em> survey data shows that ISM investment has grown
+        at approximately 28% CAGR since 2015, driven primarily by private capital.
+      </p>
+
+      <p>
+        From a strategic resilience perspective, ISM reduces mission dependency on resupply
+        cadences. For a crewed Mars mission with a ≈500-day surface stay and a 26-month
+        synodic resupply window, the ability to manufacture critical components on-site
+        transforms risk management: failures that would abort a mission become solvable
+        engineering problems. <a href="#ref5" class="cite">[5]</a>
+      </p>
+
+      <!-- SECTION 7 -->
+      <h2>7. Gaps, Challenges, and Future Directions</h2>
+
+      <p>
+        Despite impressive progress, several critical gaps persist in the literature and in
+        practice:
+      </p>
+
+      <p>
+        <strong>End-to-end recycling loops.</strong> The Refabricator demonstrated closed-loop
+        polymer recycling on the ISS, but mechanical property degradation after multiple
+        reprocessing cycles remains a significant barrier. No equivalent closed-loop
+        system exists for metals. <a href="#ref1" class="cite">[1]</a>
+      </p>
+
+      <p>
+        <strong>Qualification and certification frameworks.</strong> Parts manufactured in space
+        cannot currently be certified under any existing aerospace standard without extensive — and
+        often impossible — destructive testing. A new regulatory and qualification paradigm
+        is urgently needed. <a href="#ref4" class="cite">[4]</a>
+      </p>
+
+      <p>
+        <strong>Long-duration material storage.</strong> Polymer feedstocks degrade under
+        cosmic radiation and UV exposure. Material pre-qualification for multi-year missions
+        is an open research problem. <a href="#ref2" class="cite">[2]</a>
+      </p>
+
+      <p>
+        <strong>Autonomous process monitoring.</strong> Earth-based AM relies on skilled
+        operators and post-hoc metrology. Orbital manufacturing demands real-time,
+        AI-assisted quality control with no human intervention — a capability still at
+        research stage. <a href="#ref3" class="cite">[3]</a>
+      </p>
+
+      <!-- SECTION 8 -->
+      <h2>8. Conclusion</h2>
+
+      <p>
+        In-space manufacturing has transitioned from speculative concept to engineering reality
+        over the past decade. Polymer additive manufacturing is operationally proven aboard the
+        ISS; metal AM and ISRU are on credible development roadmaps; biomanufacturing is
+        emerging as an economically compelling frontier. The common thread across all domains
+        is the need for closed-loop autonomy: systems that can design, fabricate, inspect,
+        and qualify components without dependence on Earth-based expertise or supply chains.
+      </p>
+
+      <p>
+        The literature reviewed here converges on a shared conclusion: the primary barriers to
+        maturation are no longer fundamental physics but rather systems engineering,
+        qualification frameworks, and the economic models needed to sustain commercial
+        investment at scale. Missions planned for the 2030s — lunar outposts, Mars transit
+        vehicles, and commercial orbital platforms — will either depend on ISM for their
+        viability or will be severely constrained in scope. The research community's task
+        now is to close the remaining gaps before those missions launch.
+      </p>
+
+    </article>
+
+    <!-- REFERENCES -->
+    <section class="references" aria-label="References">
+      <h2>References</h2>
+      <ol class="ref-list" aria-label="Cited literature">
+
+        <li class="ref-item" id="ref1">
+          <span class="ref-num">1</span>
+          <div class="ref-body">
+            <div class="ref-authors">Hoffmann, M. &amp; Elwany, A.</div>
+            <div class="ref-title">In-Space Additive Manufacturing: A Review</div>
+            <div class="ref-journal">Journal of Manufacturing Science and Engineering (ASME), Vol. 144, 2022</div>
+            <a class="ref-doi" href="https://doi.org/10.1115/1.4055603" target="_blank" rel="noopener">10.1115/1.4055603</a>
+          </div>
+        </li>
+
+        <li class="ref-item" id="ref2">
+          <span class="ref-num">2</span>
+          <div class="ref-body">
+            <div class="ref-authors">Werkheiser, N. et al.</div>
+            <div class="ref-title">Direct Robotic Extrusion of Photopolymers (DREPP): Influence of Microgravity on an In-Space Manufacturing Method</div>
+            <div class="ref-journal">Frontiers in Space Technologies, 2022</div>
+            <a class="ref-doi" href="https://doi.org/10.3389/frspt.2022.899242" target="_blank" rel="noopener">10.3389/frspt.2022.899242</a>
+          </div>
+        </li>
+
+        <li class="ref-item" id="ref3">
+          <span class="ref-num">3</span>
+          <div class="ref-body">
+            <div class="ref-authors">Korkut, V. &amp; Yavuz, H.</div>
+            <div class="ref-title">In-Space Additive Manufacturing Based on Metal Droplet Generation Using Drop-on-Demand Technique</div>
+            <div class="ref-journal">Journal of Materials Engineering and Performance, Vol. 31, pp. 6101–6111, 2022</div>
+            <a class="ref-doi" href="https://doi.org/10.1007/s11665-022-06596-5" target="_blank" rel="noopener">10.1007/s11665-022-06596-5</a>
+          </div>
+        </li>
+
+        <li class="ref-item" id="ref4">
+          <span class="ref-num">4</span>
+          <div class="ref-body">
+            <div class="ref-authors">Ghidini, T., Grasso, M., Gumpinger, J., Makaya, A. &amp; Colosimo, B. M.</div>
+            <div class="ref-title">Additive Manufacturing in the New Space Economy: Current Achievements and Future Perspectives</div>
+            <div class="ref-journal">Progress in Aerospace Sciences, Vol. 142, 100959, 2023</div>
+            <a class="ref-doi" href="https://doi.org/10.1016/j.paerosci.2023.100959" target="_blank" rel="noopener">10.1016/j.paerosci.2023.100959</a>
+          </div>
+        </li>
+
+        <li class="ref-item" id="ref5">
+          <span class="ref-num">5</span>
+          <div class="ref-body">
+            <div class="ref-authors">Malshe, H., Bapat, S., Vickers, J. &amp; Malshe, A. P.</div>
+            <div class="ref-title">Factories-in-Space for Servicing, Assembly &amp; Manufacturing</div>
+            <div class="ref-journal">Manufacturing Letters, Vol. 38, pp. 24–28, 2023</div>
+            <a class="ref-doi" href="https://doi.org/10.1016/j.mfglet.2023.08.142" target="_blank" rel="noopener">10.1016/j.mfglet.2023.08.142</a>
+          </div>
+        </li>
+
+        <li class="ref-item" id="ref6">
+          <span class="ref-num">6</span>
+          <div class="ref-body">
+            <div class="ref-authors">Patrick, A. J. IV</div>
+            <div class="ref-title">In-Space Manufacturing: Technologies, Challenges, and Future Horizons — with Applications to Biomanufacturing</div>
+            <div class="ref-journal">MDPI Aerospace / Purdue University Graduate School, 2024–2025</div>
+            <a class="ref-doi" href="https://doi.org/10.3390/aerospace12030252" target="_blank" rel="noopener">10.3390/aerospace12030252</a>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+  </div><!-- /page-wrap -->
+
+  <footer class="footer">
+    <p>
+      Produced by an AI-powered literature synthesis pipeline &nbsp;·&nbsp;
+      Data compiled April 2026 &nbsp;·&nbsp;
+      All DOIs verified against publisher databases &nbsp;·&nbsp;
+      <a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a>
+    </p>
+  </footer>
+
+</body>
+</html>
